@@ -1,0 +1,50 @@
+# 作者：小辞
+# 官方开源发布地址：https://t.me/APL313/2998
+# 作者主页/项目发布与联系：
+# https://t.me/APL313
+# https://t.me/APL520
+# 项目性质：开源项目，任何人均可免费获取、学习和使用；作者不收取任何费用。
+# 版权声明：禁止未经授权倒卖、收费转售或冒用原作者名义收费；如发现此类行为，原作者将依法追究相关责任。
+
+
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Create local config module for tests
+        run: python -c "from pathlib import Path; Path('config.py').touch()"
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Enforce coverage gates
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14'
+        run: python scripts/check_coverage.py
+      - name: Upload coverage report
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.14' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            .pytest_cache/coverage.xml
+            .pytest_cache/coverage.json
+          if-no-files-found: error
