@@ -1,0 +1,7 @@
+# 项目由小辞t.me/APL520与Claude共同开发支持二改
+
+-r requirements.txt
+
+pytest==9.1.1
+pytest-cov==7.1.0
+coverage==7.15.2

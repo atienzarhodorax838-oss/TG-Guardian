@@ -1,0 +1,10 @@
+# 项目由小辞t.me/APL520与Claude共同开发支持二改
+
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.session binary
+*.zip binary

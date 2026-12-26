@@ -1,0 +1,6 @@
+# 项目由小辞t.me/APL520与Claude共同开发支持二改
+
+telethon==1.44.0
+aiohttp==3.14.0
+qrcode[pil]==8.2
+tzdata

@@ -1,0 +1,30 @@
+# 项目由小辞t.me/APL520与Claude共同开发支持二改
+
+[run]
+branch = True
+source =
+    accounts
+    handlers
+    reminders
+    storage
+    bot_main
+    localization
+    migrate_runtime_data
+    settings
+
+[report]
+show_missing = True
+skip_covered = False
+precision = 1
+exclude_also =
+    if __name__ == ["']__main__["']:
+    raise NotImplementedError
+
+[html]
+directory = .pytest_cache/htmlcov
+
+[xml]
+output = .pytest_cache/coverage.xml
+
+[json]
+output = .pytest_cache/coverage.json
